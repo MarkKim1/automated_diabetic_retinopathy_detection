@@ -5,6 +5,8 @@
 
 Automated detection and severity grading of diabetic retinopathy (DR) from retinal fundus images using deep learning. The system classifies images into five severity levels: No DR, Mild, Moderate, Severe, and Proliferative DR.
 
+![Sample retinal fundus images across severity levels](figures/02_sample_images.png)
+
 ## Dataset
 
 **APTOS 2019 Blindness Detection** — 3,534 retinal fundus images (after deduplication) across 5 severity classes.
@@ -18,6 +20,8 @@ Automated detection and severity grading of diabetic retinopathy (DR) from retin
 | Proliferative DR | 271 |
 
 Source: Kaggle (APTOS 2019 Blindness Detection Competition)
+
+![Class distribution](figures/01_class_distribution.png)
 
 ## Project Structure
 
@@ -94,6 +98,8 @@ Three engineered features beyond raw pixel values:
 
 Additionally: circular crop mask to remove corner artifacts.
 
+![Feature engineering pipeline](figures/08_feature_engineering_pipeline.png)
+
 ## Models & Results
 
 | Model | Accuracy | QW Kappa | ROC-AUC |
@@ -103,6 +109,12 @@ Additionally: circular crop mask to remove corner artifacts.
 | **DenseNet-121 (transfer learning)** | **57.6%** | **0.797** | **0.943** |
 
 **Primary metric:** Quadratic Weighted Kappa (ordinal classification). DenseNet-121 achieves "substantial agreement" (kappa > 0.75) despite moderate accuracy, because most errors are between adjacent severity levels.
+
+![Model comparison](figures/14_model_comparison.png)
+
+![Confusion matrices](figures/15_confusion_matrices.png)
+
+![Grad-CAM visualizations](figures/17_gradcam.png)
 
 ## Tech Stack
 
